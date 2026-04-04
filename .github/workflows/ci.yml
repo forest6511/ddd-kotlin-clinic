@@ -28,7 +28,7 @@ jobs:
           java-version: '21'
 
       - name: Setup Gradle 8.14.3
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.14.3'   # gradle wrapper 未生成のため直接指定
           cache-read-only: false
@@ -66,7 +66,7 @@ jobs:
           java-version: '21'
 
       - name: Setup Gradle 8.14.3
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.14.3'
           cache-read-only: false
@@ -103,7 +103,7 @@ jobs:
           java-version: '21'
 
       - name: Setup Gradle 8.14.3
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '8.14.3'
           cache-read-only: true   # buildジョブはキャッシュ読み取りのみ
