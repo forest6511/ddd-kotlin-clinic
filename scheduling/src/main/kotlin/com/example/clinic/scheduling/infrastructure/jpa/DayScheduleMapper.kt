@@ -18,7 +18,10 @@ object DayScheduleMapper {
             date = domain.date,
             version = domain.getVersion(),
         )
-        // TimeSlotはOneToMany関係でJPAエンティティに変換（TimeSlotMapperで処理）
+        // TimeSlotをOneToMany関係でJPAエンティティに変換
+        domain.getTimeSlots()
+            .map { TimeSlotMapper.toJpa(it, entity) }
+            .forEach { entity.timeSlots.add(it) }
         return entity
     }
 
@@ -36,9 +39,21 @@ object DayScheduleMapper {
 }
 
 object TimeSlotMapper {
-    fun toDomain(jpa: JpaTimeSlotEntity): TimeSlot =
-        TimeSlot(
-            id = TimeSlotId(jpa.id),
-            timeRange = TimeRange(jpa.startTime, jpa.endTime),
-        )
+    fun toJpa(
+        domain: TimeSlot,
+        parent: JpaDayScheduleEntity,
+    ): JpaTimeSlotEntity = JpaTimeSlotEntity(
+        id = domain.id.value,
+        daySchedule = parent,
+        startTime = domain.timeRange.start,
+        endTime = domain.timeRange.end,
+        appointmentId = domain.getAppointment()?.id?.value,
+    )
+
+    fun toDomain(
+        jpa: JpaTimeSlotEntity,
+    ): TimeSlot = TimeSlot(
+        id = TimeSlotId(jpa.id),
+        timeRange = TimeRange(jpa.startTime, jpa.endTime),
+    )
 }
