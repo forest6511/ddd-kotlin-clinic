@@ -46,4 +46,45 @@ class AppointmentTest {
             appointment.confirm()
         }
     }
+
+    // --- 追加テスト ---
+
+    @Test
+    fun `キャンセル済みの予約を確定するとエラー`() {
+        val appointment = createPending()
+        appointment.cancel("体調不良")
+        assertThrows(IllegalStateException::class.java) {
+            appointment.confirm()
+        }
+    }
+
+    @Test
+    fun `キャンセルにreasonが保存される`() {
+        val appointment = createPending()
+        val reason = "都合が悪くなりました"
+        appointment.cancel(reason)
+        val status = appointment.getStatus()
+        assertInstanceOf(AppointmentStatus.Cancelled::class.java, status)
+        assertEquals(reason, (status as AppointmentStatus.Cancelled).reason)
+    }
+
+    @Test
+    fun `確定済みの予約もキャンセルできる`() {
+        val appointment = createPending()
+        appointment.confirm()
+        appointment.cancel("日程変更")
+        assertInstanceOf(
+            AppointmentStatus.Cancelled::class.java,
+            appointment.getStatus(),
+        )
+    }
+
+    @Test
+    fun `既にキャンセル済みの予約を再キャンセルするとエラー`() {
+        val appointment = createPending()
+        appointment.cancel("最初のキャンセル")
+        assertThrows(IllegalStateException::class.java) {
+            appointment.cancel("二回目のキャンセル")
+        }
+    }
 }

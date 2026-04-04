@@ -58,6 +58,7 @@ subprojects {
 
         // Test
         "testImplementation"("org.springframework.boot:spring-boot-starter-test")
+        "testImplementation"("org.springframework.boot:spring-boot-testcontainers")
         "testImplementation"("com.h2database:h2")
         "testImplementation"("io.mockk:mockk:1.14.0")
         "testImplementation"("org.testcontainers:junit-jupiter:1.20.4")
