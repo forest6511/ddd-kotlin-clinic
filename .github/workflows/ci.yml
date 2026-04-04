@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+# 最小権限（2026年ベストプラクティス）
+permissions:
+  contents: read
+
+jobs:
+  # ── ① Unit Tests ─────────────────────────────────────────────
+  # Springなし・Dockerなし。数秒で完了。
+  unit-test:
+    name: Unit Tests (domain / application)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle 8.12.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'   # gradle wrapper 未生成のため直接指定
+          cache-read-only: false
+
+      - name: Run unit tests
+        run: |
+          gradle :scheduling:test \
+            --tests "com.example.clinic.scheduling.domain.**" \
+            --tests "com.example.clinic.scheduling.application.**" \
+            --tests "com.example.clinic.scheduling.ArchitectureTest" \
+            --parallel \
+            --build-cache
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: scheduling/build/test-results/**/*.xml
+
+  # ── ② Integration Tests ──────────────────────────────────────
+  # Testcontainers + PostgreSQL 16。Docker はランナー標準搭載。
+  integration-test:
+    name: Integration Tests (Testcontainers / PostgreSQL)
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle 8.12.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'
+          cache-read-only: false
+
+      - name: Run integration tests
+        run: |
+          gradle :scheduling:test \
+            --tests "com.example.clinic.scheduling.infrastructure.**" \
+            --parallel \
+            --build-cache
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-results
+          path: scheduling/build/test-results/**/*.xml
+
+  # ── ③ Build (全モジュール) ────────────────────────────────────
+  # unit-test + integration-test が両方通ったあとに実行
+  build:
+    name: Build (all modules)
+    needs: [ unit-test, integration-test ]
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle 8.12.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12.1'
+          cache-read-only: true   # buildジョブはキャッシュ読み取りのみ
+
+      - name: Build (skip tests)
+        run: gradle build -x test --parallel --build-cache
