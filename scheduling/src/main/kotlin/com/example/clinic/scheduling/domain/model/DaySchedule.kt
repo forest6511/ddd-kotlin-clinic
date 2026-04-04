@@ -101,6 +101,26 @@ class DaySchedule private constructor(
         return appointment
     }
 
+    fun cancelAppointment(
+        appointmentId: AppointmentId,
+        reason: String,
+    ) {
+        val slot = timeSlots.find {
+            it.getAppointment()?.id == appointmentId
+        } ?: throw IllegalArgumentException(
+            "予約が見つかりません: ${appointmentId.value}"
+        )
+        val appointment = slot.getAppointment()!!
+        appointment.cancel(reason)
+        slot.clearAppointment()
+        events.add(
+            com.example.clinic.scheduling.domain.event.AppointmentCancelled(
+                appointmentId = appointmentId,
+                reason = reason,
+            )
+        )
+    }
+
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is DaySchedule) return false

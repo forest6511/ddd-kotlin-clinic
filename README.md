@@ -1,6 +1,6 @@
 # ddd-kotlin-clinic
 
-「ドメイン駆動設計 with Kotlin — Spring Bootで実装するDDDの実践ガイド」のコンパニオンリポジトリです。
+「Kotlinで学ぶドメイン駆動設計 — Spring Bootで実装するDDDの実践ガイド」のコンパニオンリポジトリです。
 
 病院予約・診察スケジューリングシステムを題材に、DDD（Domain-Driven Design）のパターンをKotlin + Spring Boot 4.0で実装しています。章を追うごとにドメイン概念が追加され、コードが発展します。
 
@@ -98,5 +98,5 @@ Presentation → Application → Domain ← Infrastructure
 
 ## 関連リンク
 
-- 書籍: 「ドメイン駆動設計 with Kotlin」（KDP）
+- 書籍: 「Kotlinで学ぶドメイン駆動設計」（KDP）
 - 著者: 森川 陽介
