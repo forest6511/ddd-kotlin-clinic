@@ -63,6 +63,6 @@ subprojects {
         "testImplementation"("io.mockk:mockk:1.13.16")
         "testImplementation"("org.testcontainers:junit-jupiter:1.20.4")
         "testImplementation"("org.testcontainers:postgresql:1.20.4")
-        "testImplementation"("com.tngtech.archunit:archunit-junit5:1.4.0")
+        "testImplementation"("com.tngtech.archunit:archunit-junit5:1.4.1")
     }
 }
