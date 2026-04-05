@@ -98,5 +98,5 @@ Presentation → Application → Domain ← Infrastructure
 
 ## 関連リンク
 
-- 書籍: 「Kotlinで学ぶドメイン駆動設計」（KDP）
+- 書籍: [Kotlinで学ぶドメイン駆動設計 — Spring Bootで実装するDDDの実践ガイド](https://www.amazon.co.jp/dp/B0CXMVSTMZ)
 - 著者: 森川 陽介
