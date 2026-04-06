@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.2.0" apply false
+    kotlin("jvm") version "2.3.20" apply false
     kotlin("plugin.spring") version "2.2.0" apply false
     kotlin("plugin.jpa") version "2.2.0" apply false
     id("org.springframework.boot") version "4.0.5" apply false
